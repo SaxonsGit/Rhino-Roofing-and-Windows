@@ -887,6 +887,17 @@ display:inline-block;
 }
 
 
+.hero-bullets{
+  list-style-position: inside;
+  padding-left: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-bullets li{
+  text-align: center;
+}
+
 
 .hero-card {
   /* Size */
@@ -1226,6 +1237,83 @@ display:inline-block;
   color: #fff;
   font-size: 0.75rem;
 }
+
+
+
+
+/* =========================================
+   PERFECT CIRCLE CHECK ICON FIX
+   Mobile + Tablet + Desktop
+========================================= */
+
+.roof-item,
+.icon-bullet {
+  display: flex;
+  align-items: flex-start;
+}
+
+.roof-item .icon-circle,
+.icon-bullet .icon-circle,
+.icon-circle {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  max-width: 34px;
+  max-height: 34px;
+
+  aspect-ratio: 1 / 1;
+  flex: 0 0 34px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  line-height: 1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+
+  background: var(--rhino-red);
+  color: #fff;
+}
+
+/* Keeps long text from squeezing the icon */
+.roof-item p,
+.icon-bullet p {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Mobile balance */
+@media (max-width: 1080px) {
+  .roof-item {
+    gap: 16px;
+  }
+
+  .roof-item .icon-circle,
+  .icon-bullet .icon-circle,
+  .icon-circle {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    max-width: 30px;
+    max-height: 30px;
+    flex-basis: 30px;
+
+    font-size: 16px;
+  }
+}
+
+
+
+
+
 
 /* ========= TIPS SECTION ========= */
 
@@ -2556,12 +2644,12 @@ body {
 
 /* ========= RESPONSIVE ========= */
 
-@media (max-width: 767.98px) {
+@media (max-width: 1080px) {
   .hero {
     text-align: center;
   }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1080px) {
   .hero-card {
     margin-top: 0;
     margin-bottom: 2rem;
@@ -2570,7 +2658,7 @@ body {
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1080px) {
   .review-card {
     height: 2in;
   }
@@ -2582,25 +2670,25 @@ body {
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1080px) {
   .hero {
     padding-bottom: 2.5rem;
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1080px) {
   .hero {
     padding-bottom: 6vh;
   }
 }
 
-@media (max-width: 300px) {
+@media (max-width: 1080px) {
   .navbar-brand span {
     font-size: 0.8rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
   html,
   body {
     overflow-x: hidden !important;
@@ -2611,7 +2699,7 @@ body {
    NAVBAR DROPDOWN HOVER (DESKTOP)
    =============================== */
 
-@media (min-width: 992px) {
+@media (min-width: 1080px) {
   .navbar .dropdown:hover .dropdown-menu {
     display: block;
     margin-top: 0;
@@ -2640,7 +2728,7 @@ body {
    MOBILE NAV SYSTEM (FIXED)
 ========================= */
 
-@media (max-width: 992px){
+@media (max-width: 1080px){
 
   .nav-links{
     display:none !important;
@@ -2657,7 +2745,7 @@ body {
 
 }
 
-@media (max-width: 992px){
+@media (max-width: 1080px){
   .nav-title{
     display: none !important;
   }
@@ -2917,7 +3005,6 @@ body.menu-open{
   position:relative;
 
   top:50%;
-  left:-240px;   /* 🔥 start AFTER logo */
   margin-bottom: -45px;
 
   transform: translateY(-50%) scaleX(0);
@@ -3020,16 +3107,54 @@ body.menu-open{
 }
 
 
+
+  
+
+/* =========================================
+   MOBILE NAV ICONS - HARD RIGHT PIN FIX
+========================================= */
+
+@media (max-width: 992px) {
+  .navbar {
+    position: relative;
+  }
+
+  .nav-container {
+    position: relative;
+    width: 100%;
+    padding: 0 25px !important;
+  }
+
+  .nav-brand {
+    margin-right: auto;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-actions {
+    position: absolute !important;
+    right: 22px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 14px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    z-index: 10002;
+  }
+
+  .mobile-search-icon,
+  .hamburger {
+    flex: 0 0 auto !important;
+  }
+}
+
 @media (max-width: 992px){
 
-  .mobile-nav-actions{
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 0 135px;   /* 🔥 tight + clean */
-  }
 
 /* HIDE TITLE ON MOBILE */
 @media (max-width: 992px){
@@ -3609,5 +3734,52 @@ h1{
     bottom: 75px;
   }
 }
+
+
+
+
+/* =========================================
+   MOBILE NAV ICONS TRUE RIGHT FIX
+========================================= */
+
+@media (max-width: 1080px) {
+  .mobile-nav-actions {
+    position: absolute !important;
+    right: 18px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 14px !important;
+
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .mobile-search-bar {
+    position: absolute !important;
+    right: 95px !important;
+    top: 50% !important;
+
+    width: 140px !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: right;
+  }
+
+  .mobile-search-bar.active {
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
+
+
+
+
 
 
